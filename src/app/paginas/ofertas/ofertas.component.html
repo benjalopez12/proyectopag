@@ -1,0 +1,26 @@
+<h1>Ofertas</h1>
+<div class="card-container">
+    <ng-container *ngIf="Productos && Productos.length">
+        <ng-container *ngFor="let producto of Productos">
+            <div *ngIf="producto.disponibilidad" class="card">
+                <img [src]="producto.imagen" alt="{{producto.nombre}}" class="product-image">
+                <h2>{{producto.nombre}}</h2>
+                <p>{{producto.descripcion}}</p>
+
+                <div class="precio-container">
+                    <span class="precio-original">{{ producto.precio * 1.25 | currency }}</span>
+                    <span class="precio-descuento">{{ producto.precio | currency }}</span>
+                </div>
+
+                <div class="card-actions">
+                    <button type="button" class="btn btn-outline-dark" (click)="agregar(producto)" title="Agregar al carrito">
+                        <i class="bi bi-cart-plus"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-danger fav-btn" (click)="agregarf(producto)" title="Agregar a favoritos">
+                        <i class="bi bi-heart"></i>
+                    </button>
+                </div>
+            </div>
+        </ng-container>
+    </ng-container>
+</div>

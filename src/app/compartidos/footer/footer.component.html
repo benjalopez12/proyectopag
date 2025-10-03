@@ -1,0 +1,44 @@
+<footer class="site-footer">
+    <section class="newsletter">
+      <h2>TENEMOS ALGO ESPECIAL PARA VOS</h2>
+      <p>Dejanos tu Email para recibir las novedades y promociones especiales antes que nadie</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Email" required>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  
+    <section class="footer-nav">
+      <div class="social-icons">
+        <a (click)="showAlert($event)" class="decorative-icon"><i class="bi bi-instagram"></i></a>
+        <a (click)="showAlert($event)" class="decorative-icon"><i class="bi bi-facebook"></i></a>
+      </div>
+      
+  
+      <nav class="footer-links">
+        <a routerLink="/inicio">Inicio</a>
+        <a routerLink="/productos">Productos</a>
+        <a routerLink="/contacto">Contacto</a>
+        <a (click)="showAlert($event)" class="decorative-icon">Política de cambios</a>
+      </nav>
+  
+      <div class="footer-contact">
+        <p>541123215278</p>
+        <p>Terrada 778, CABA</p>
+      </div>
+    </section>
+  
+    <section class="footer-bottom">
+      <p>Copyright OSOS HERMANOS - 2025. Todos los derechos reservados.</p>
+      <p>
+        Defensa de los/as consumidores/as. 
+        <a (click)="showAlert($event)" class="decorative-icon">Ingresa aca</a> / 
+        <a (click)="showAlert($event)" class="decorative-icon">Boton de arrepentimiento</a>
+      </p>
+    </section>
+    
+    
+    
+  </footer>
+  
+  

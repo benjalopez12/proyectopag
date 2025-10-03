@@ -1,0 +1,69 @@
+<section class="hero d-flex flex-wrap align-items-center justify-content-between px-5 py-5">
+  <!-- Contenido textual -->
+  <div class="hero-content col-lg-6 mb-4 mb-lg-0">
+    <span class="eyebrow d-block text-uppercase text-muted mb-2">Osos Hermanos Wear</span>
+    <h1 class="hero-title display-5 fw-bold">Colección vegana</h1>
+    <p class="hero-description lead">
+      Productos 100% veganos, saludables y sustentables. Elegí vivir en armonía con el planeta.
+    </p>
+
+    <!-- Botones -->
+    <div class="hero-cta d-flex gap-3">
+      <a routerLink="/productos" class="btn btn-primary">Comprar Colección</a>
+      <a (click)="toggleDescripcion()" class="btn btn-outline-secondary">Ver más</a>
+    </div>
+
+    <!-- Descripción extendida -->
+    <div *ngIf="mostrarDescripcionDetallada" class="descripcion-detallada mt-4">
+      <p class="text-muted">
+        Nuestra colección vegana es el resultado de una búsqueda consciente por un mundo mejor. Cada prenda está elaborada sin insumos de origen animal y con materiales reciclados o de bajo impacto ambiental. Además de ser sostenibles, nuestros productos destacan por su diseño minimalista, su durabilidad y su comodidad.
+      </p>
+      <p class="text-muted">
+        Apostamos a una moda que no compromete ni el bienestar animal ni el del planeta. Al elegir Osos Hermanos Wear, estás eligiendo vestirte con propósito, con estilo y con responsabilidad. Descubrí una nueva forma de expresarte a través de lo que usás.
+      </p>
+    </div>
+
+    <!-- Productos dinámicos debajo de los botones -->
+<div class="productos-destacados row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mt-4">
+  <div class="col" *ngFor="let producto of Productos">
+    <a routerLink="/productos" class="card h-100 shadow-sm text-decoration-none text-dark">
+      <img [src]="producto.imagen" class="card-img-top" [alt]="producto.nombre">
+      <div class="card-body">
+        <h5 class="card-title">{{ producto.nombre }}</h5>
+        <p class="card-text text-muted">{{ producto.descripcion }}</p>
+        <p class="card-text fw-bold">${{ producto.precio }}</p>
+        <p class="text-success" *ngIf="producto.disponibilidad">Disponible</p>
+        <p class="text-danger" *ngIf="!producto.disponibilidad">No disponible</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+  </div>
+
+  <!-- Carrusel de imágenes -->
+  <div class="hero-image-container col-lg-6">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner rounded shadow-sm">
+        <div class="carousel-item active">
+          <img src="/frente.jpg" class="d-block w-100" alt="Modelo frente">
+        </div>
+        <div class="carousel-item">
+          <img src="/frentec.jpg" class="d-block w-100" alt="Modelo espalda">
+        </div>
+        <div class="carousel-item">
+          <img src="/frentec1.jpg" class="d-block w-100" alt="Detalle producto">
+        </div>
+      </div>
+      <!-- Controles -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+  </div>
+</section>

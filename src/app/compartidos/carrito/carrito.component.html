@@ -1,0 +1,74 @@
+<h1 class="text-center my-4">Carrito de Compras</h1>
+<!-- Título principal centrado de la página del carrito -->
+
+<div *ngIf="productosEnCarrito.length === 0" class="alert alert-warning text-center">
+  No hay productos en el carrito.
+  <!-- Mensaje de alerta si el carrito está vacío -->
+</div>
+
+<div *ngIf="productosEnCarrito.length > 0" class="container">
+  <!-- Sección que muestra la tabla solo si hay productos en el carrito -->
+
+  <table class="table table-hover table-bordered align-middle text-center">
+    <!-- Tabla con diseño Bootstrap para mostrar los productos -->
+
+    <thead class="table-dark">
+      <tr>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Acciones</th>
+        <!-- Encabezado de la tabla con columnas para datos y acciones -->
+      </tr>
+    </thead>
+
+    <tbody>
+      <!-- Itera sobre los productos en el carrito -->
+      <tr *ngFor="let item of productosEnCarrito; let i = index">
+        <td>
+          <img [src]="item.producto.imagen" alt="{{ item.producto.nombre }}" class="img-thumbnail"
+            style="width: 70px; height: 70px;">
+          <!-- Imagen del producto -->
+        </td>
+        <td class="fw-bold">{{ item.producto.nombre }}</td>
+        <!-- Nombre del producto -->
+
+        <td>{{ item.producto.descripcion }}</td>
+        <!-- Descripción del producto -->
+
+        <td>{{ item.producto.precio | currency }}</td>
+        <!-- Precio del producto con formato de moneda -->
+
+        <td>
+          <!-- Controles para aumentar o disminuir la cantidad -->
+          <div class="btn-group" role="group" aria-label="Cantidad">
+            <button class="btn btn-outline-danger btn-sm" (click)="quitarCantidad(i)">-</button>
+            <span class="px-2">{{ item.cantidad }}</span>
+            <button class="btn btn-outline-success btn-sm" (click)="agregarCantidad(i)">+</button>
+          </div>
+        </td>
+
+        <td>
+          <!-- Botón para eliminar el producto del carrito -->
+          <button class="btn btn-outline-danger btn-sm" (click)="eliminarProducto(item.producto.id)">
+            <i class="bi bi-trash"></i> Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="text-end mt-4" *ngIf="productosEnCarrito.length > 0">
+    <!-- Sección para mostrar el total y botón de compra -->
+
+    <h4 class="fw-bold">Total: {{ calcularTotal() | currency }}</h4>
+    <!-- Muestra el total del carrito -->
+
+    <button class="btn btn-primary mt-2" (click)="irAFormularioCompra()">
+      <i class="bi bi-cart-check"></i> Realizar compra
+    </button>
+    <!-- Botón para continuar con la compra -->
+  </div>
+</div>

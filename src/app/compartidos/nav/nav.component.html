@@ -1,0 +1,53 @@
+<nav class="navbar navbar-expand-lg bg-white py-3">
+  <div class="container-fluid">
+
+    <!-- Logo a la izquierda -->
+    <a class="navbar-brand d-flex align-items-center" routerLink="/inicio">
+      <img src="/logo.png" alt="Logo" style="height:50px;">
+    </a>
+
+    <!-- Botón para menú colapsable en mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menú centrado -->
+    <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+      <ul class="navbar-nav gap-4 align-items-center">
+        <li class="nav-item"><a class="nav-link nav-text" routerLink="/inicio">INICIO</a></li>
+        <li class="nav-item"><a class="nav-link nav-text" routerLink="/productos">PRODUCTOS</a></li>
+        <li class="nav-item"><a class="nav-link nav-text" routerLink="/ofertas">OFERTAS</a></li>
+        <li class="nav-item"><a class="nav-link nav-text" routerLink="/contacto">CONTACTO</a></li>
+      </ul>
+      
+    </div>
+
+    <!-- Íconos carrito, favoritos y cuenta a la derecha -->
+    <ul class="navbar-nav ms-3">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/carrito">
+          <i class="bi bi-cart-fill"></i>
+          <span class="badge bg-danger" *ngIf="cantidadProductos > 0">{{ cantidadProductos }}</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/favoritos">
+          <i class="bi bi-heart-fill text-danger"></i>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/login" title="Cuenta">
+          <i class="bi bi-person"></i>
+        </a>
+      </li>
+      <li class="nav-item">
+        <button class="btn btn-outline-light ms-2 d-flex align-items-center" (click)="alternarModoOscuro()">
+          <i class="bi" [ngClass]="modoOscuroActivado ? 'bi-sun-fill' : 'bi-moon-fill'"></i>
+        </button>
+      </li>
+      
+    </ul>
+  </div>
+</nav>

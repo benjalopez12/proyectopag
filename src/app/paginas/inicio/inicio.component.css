@@ -1,0 +1,220 @@
+/* --- Estilos Generales y Fuentes --- */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+}
+
+/* --- Barra de Promociones --- */
+.promo-bar {
+  padding: 12px 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* --- SECCIÓN DE HÉROE (Estilos base para Móvil) --- */
+.hero {
+  display: flex;
+  flex-direction: column; /* Apila los elementos verticalmente en móviles */
+  padding: 2rem 1.5rem; /* Menos padding en pantallas pequeñas */
+  background-color: #ffffff;
+  text-align: center; /* Centra el texto en móviles */
+}
+
+.hero-content {
+  width: 100%; /* Ocupa todo el ancho */
+  animation: fadeInDown 1s ease-out;
+}
+
+.eyebrow {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #505050;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.hero-title {
+  font-size: 2.5rem; /* Tamaño de fuente reducido para móviles */
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.2;
+  color: #000000;
+  text-align: left;
+}
+
+.hero-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  max-width: 500px;
+  color: #333;
+  text-align: left;          /* ✅ Alinea a la izquierda */
+  margin-left: 0;            /* ✅ Empieza desde la izquierda */
+  margin-right: 0;           /* ✅ Evita el centrado automático */
+}
+
+
+.hero-cta {
+  display: flex;
+  flex-direction: column; /* Apila los botones en móvil */
+  gap: 1rem; /* Espacio entre botones apilados */
+  align-items: center; /* Centra los botones apilados */
+  margin-top: 1.5rem;
+}
+
+.hero-image-container {
+  width: 100%;
+  max-width: 450px; /* Limita el ancho máximo de la imagen en móviles */
+  margin: 0 auto 2rem auto; /* Centra y añade espacio debajo */
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-image-container img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Estilos de los Botones --- */
+.btn {
+  padding: 12px 30px;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  width: 100%; /* Botones ocupan todo el ancho en el contenedor de CTA */
+  max-width: 300px; /* Ancho máximo para los botones */
+}
+
+.btn-primary {
+  background-color: white;
+  color: #000;
+  border: 2px solid #000;
+}
+
+.btn-primary:hover {
+  background-color: #f0f0f0;
+  color: #000;
+  transform: translateY(-3px);
+}
+
+.btn-outline-secondary {
+  /* Bootstrap se encarga de este, pero podemos asegurar la consistencia */
+  width: 100%;
+  max-width: 300px;
+}
+
+/* --- Promo Hero --- */
+.promo-hero {
+  padding: 3rem 1.5rem; /* Menos padding en móvil */
+  text-align: center;
+}
+
+.promo-hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.promo-title {
+  font-size: 2rem; /* Título más pequeño en móvil */
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+}
+
+.promo-description {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 2rem;
+}
+
+.promo-buttons .btn {
+  width: auto; /* Permite que los botones tengan su ancho natural aquí */
+  max-width: none;
+}
+
+/* --- Descripción desplegable --- */
+.descripcion-detallada {
+  animation: fadeIn 0.3s ease-in-out;
+  color: #444;
+  font-size: 0.95rem;
+  text-align: left; /* Alinea a la izquierda aunque el resto esté centrado */
+  margin-top: 1.5rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- MEDIA QUERIES PARA TABLETS (Bootstrap MD breakpoint) --- */
+@media (min-width: 768px) {
+  .hero {
+    text-align: left; /* Vuelve a alinear a la izquierda */
+  }
+
+  .hero-title {
+    font-size: 3.5rem; /* Aumenta el tamaño para tablets */
+  }
+
+  .hero-cta {
+    flex-direction: row; /* Botones en fila */
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .btn {
+    width: auto; /* Los botones ya no ocupan todo el ancho */
+    max-width: none;
+  }
+
+  .promo-title {
+    font-size: 2.5rem;
+  }
+}
+
+/* --- MEDIA QUERIES PARA DESKTOPS (Bootstrap LG breakpoint) --- */
+@media (min-width: 992px) {
+  .hero {
+    flex-direction: row; /* Vuelve al diseño de dos columnas */
+    justify-content: space-between;
+    padding: 4rem 5%; /* Restaura el padding original */
+    min-height: 75vh;
+  }
+
+  .hero-content {
+    flex: 1;
+    max-width: 50%;
+  }
+
+  .hero-title {
+    font-size: 5rem; /* Restaura el tamaño de fuente original */
+  }
+
+  .hero-description {
+    font-size: 1.15rem;
+  }
+
+  .hero-image-container {
+    flex: 1;
+    max-width: 45%;
+    margin: 0; /* Elimina el margen de la vista móvil */
+  }
+}
+
+/* Animaciones originales (no necesitan cambios) */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

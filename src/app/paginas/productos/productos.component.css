@@ -1,0 +1,142 @@
+/* ---------- TÍTULO ---------- */
+h1 {
+  text-align: center;
+  margin: 30px 0 10px;
+  font-size: 2.5rem;
+  color: #222;
+}
+
+/* ---------- BUSCADOR ---------- */
+.buscador-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  padding: 0 20px;
+}
+
+.buscador-container form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 500px;
+}
+
+input.form-control {
+  flex-grow: 1;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  box-shadow: 0 0 8px rgba(0,0,0,0.05);
+  transition: border-color 0.2s ease-in-out;
+}
+
+input.form-control:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+button.btn-outline-secondary {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  padding: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ccc;
+  background-color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+button.btn-outline-secondary:hover {
+  background-color: #f1f1f1;
+  border-color: #999;
+  cursor: pointer;
+}
+
+/* ---------- GRID DE PRODUCTOS ---------- */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+/* ---------- TARJETAS ---------- */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 16px !important;
+  border: none;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 1rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.product-image {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 15px;
+}
+
+.card-actions .btn i {
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+/* ---------- ANIMACIÓN CORAZÓN ---------- */
+.fav-btn:active i {
+  animation: heart-beat 0.5s ease-in-out;
+}
+
+@keyframes heart-beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- MENSAJE NO RESULTADOS ---------- */
+p.text-center.mt-4 {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 576px) {
+  .buscador-container form {
+    flex-direction: column;
+  }
+
+  .card-container {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  button.btn-outline-secondary {
+    margin-top: 5px;
+  }
+}

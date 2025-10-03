@@ -1,0 +1,101 @@
+input.ng-invalid.ng-touched {
+    border-color: #dc3545;
+  }
+  :host {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #ece9e6, #ffffff);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  form {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 400px;
+    transition: transform 0.2s ease-in-out;
+  }
+  
+  form:hover {
+    transform: scale(1.01);
+  }
+  
+  h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .form-label {
+    font-weight: 600;
+    color: #444;
+  }
+  
+  input {
+    border-radius: 0.5rem;
+    border: 1px solid #ccc;
+    padding: 0.7rem;
+    transition: border-color 0.3s;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+  }
+  
+  button {
+    padding: 0.75rem;
+    border-radius: 1rem;
+    border: none;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+  }
+  
+  button:hover {
+    transform: scale(1.03);
+  }
+  
+  .btn-primary {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  .btn-primary:hover {
+    background-color: #0069d9;
+  }
+  
+  .btn-outline-secondary {
+    margin-top: 0.5rem;
+    border: 2px solid #6c757d;
+    color: #6c757d;
+    background: none;
+  }
+  
+  .btn-outline-secondary:hover {
+    background-color: #6c757d;
+    color: white;
+  }
+  
+  .text-center p {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #555;
+  }  .login-container {
+    max-width: 400px;
+    padding: 2rem;
+    border-radius: 8px;
+    background-image: url('/assets/fondo.webp'); /* Cambia la ruta según tu proyecto */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.7);
+    margin: auto;
+  }
+  

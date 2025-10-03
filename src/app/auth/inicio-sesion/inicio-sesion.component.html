@@ -1,0 +1,39 @@
+<div class="container mt-5" style="max-width: 400px;">
+    <h2 class="text-center mb-4">Iniciar Sesión</h2>
+  
+    <form (ngSubmit)="iniciarSesion()" #form="ngForm">
+      <div class="mb-3">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input
+          type="email"
+          class="form-control"
+          id="email"
+          name="email"
+          ngModel
+          required
+          placeholder="ejemplo@email.com"
+        />
+      </div>
+  
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input
+          type="password"
+          class="form-control"
+          id="password"
+          name="password"
+          ngModel
+          required
+          placeholder="********"
+        />
+      </div>
+  
+      <button type="submit" class="btn btn-primary w-100">Iniciar sesión</button>
+    </form>
+  
+    <div class="text-center mt-3">
+      <p>¿No tenés cuenta?</p>
+      <button class="btn btn-outline-secondary" (click)="irARegistro()">Registrate</button>
+    </div>
+  </div>
+  
